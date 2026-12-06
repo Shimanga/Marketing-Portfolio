@@ -62,6 +62,8 @@ a.btn{align-self:flex-start;margin-top:auto;background:#0b3d02;color:#fff;paddin
 .social{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media (max-width:760px){.social{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .shot{position:relative;aspect-ratio:4/5;background:var(--card);border:2px dashed var(--line);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.9em;padding:10px}
+.shot{text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.shot:hover,.shot:focus-visible{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,0,0,.18);border-color:#d4a017}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* Contact and footer */
@@ -208,10 +210,11 @@ footer{text-align:center;padding:22px;background:#0b3d02;color:#fff}
 <section id="social">
   <h2>Social Media Samples</h2>
   <div class="social">
-    <div class="shot">Screenshot 1<img src="images/social-1.png" alt="Social media sample 1"></div>
-    <div class="shot">Screenshot 2<img src="images/social-2.png" alt="Social media sample 2"></div>
-    <div class="shot">Screenshot 3<img src="images/social-3.png" alt="Social media sample 3"></div>
-    <div class="shot">Screenshot 4<img src="images/social-4.png" alt="Social media sample 4"></div>
+    <!-- Replace each href="#" with the link to the post, and each image path with your screenshot -->
+    <a class="shot" href="https://www.facebook.com/smatfinstore/videos/1390564091768950/?mibextid=9drbnH&s=yWDuG2&fs=e" target="_blank" rel="noopener">Screenshot 1<img src="https://github.com/Shimanga/Marketing-Portfolio/blob/main/data/funnel.jpeg?raw=true" alt="Social media sample 1"></a>
+    <a class="shot" href="https://vt.tiktok.com/ZSsvDceoQ/" target="_blank" rel="noopener">Screenshot 2<img src="https://github.com/Shimanga/Marketing-Portfolio/blob/main/data/loan.jpeg?raw=true" alt="Social media sample 2"></a>
+    <a class="shot" href="https://youtu.be/7XOTUxaBttg?si=KaA1Ckc8NdFvh2hM" target="_blank" rel="noopener">Screenshot 3<img src="https://github.com/Shimanga/Marketing-Portfolio/blob/main/data/maize_cost.jpeg?raw=true" alt="Social media sample 3"></a>
+    <a class="shot" href="https://vt.tiktok.com/ZSsvDaRvP/" target="_blank" rel="noopener">Screenshot 4<img src="https://github.com/Shimanga/Marketing-Portfolio/blob/main/data/washing_machine.jpeg?raw=true" alt="Social media sample 4"></a>
   </div>
 </section>
 
@@ -220,8 +223,8 @@ footer{text-align:center;padding:22px;background:#0b3d02;color:#fff}
   <h3>Have Questions? Let's Chat!</h3>
   <p>Please don't hesitate to email me if you have any questions about my expertise, including the experience I haven't highlighted here.</p>
   <p>📧 shimangam@gmail.com</p>
-  <p>📞 +260961743210</p>
-  <p>🔗 <a href="https://www.linkedin.com/in/shimanga-mubitana">LinkedIn</a>
+  <p>📞 +260762782224</p>
+  <p>🔗 <a href="https://www.linkedin.com/in/shimanga-mubitana">LinkedIn</a> | <a href="https://github.com/Shimanga">GitHub</a></p>
 </section>
 
 <footer>© 2026 Shimanga Mubitana. All rights reserved.</footer>
