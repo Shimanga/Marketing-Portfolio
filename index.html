@@ -1,255 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shimanga - Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shimanga Mubitana | Marketing Specialist</title>
+<style>
+:root{--bg:#f4f8ee;--card:#fff;--text:#1a1a1a;--muted:#4a5a45;--green:#0b3d02;--line:#dfe6d8;--chip:#dbeafe;--chipt:#0b4a9e;--chip2:#e6e6e6;--chip2t:#222;--cat:#d9f5dc;--catt:#0a7a2f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a0e;--card:#182515;--text:#ecf2e8;--muted:#a9b8a3;--green:#8fd47f;--line:#2a3b26;--chip:#1c3358;--chipt:#b9d4ff;--chip2:#2c332a;--chip2t:#dde4d9;--cat:#1d3a22;--catt:#8fe3a2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a0e;--card:#182515;--text:#ecf2e8;--muted:#a9b8a3;--green:#8fd47f;--line:#2a3b26;--chip:#1c3358;--chipt:#b9d4ff;--chip2:#2c332a;--chip2t:#dde4d9;--cat:#1d3a22;--catt:#8fe3a2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;font-family:'Lato',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+img{max-width:100%}
+
+/* Header */
+header{background:#0b3d02;text-align:center;padding:44px 20px}
+header .photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #d4a017;margin:0 auto 14px;display:block}
+header h1{color:#d4a017;margin:0 0 6px;font-size:2.4em}
+header .role{color:#fff;font-size:1.2em;margin:0 0 8px;font-weight:600}
+header .sub{color:#dfe9da;max-width:760px;margin:0 auto 18px}
+.cta a{display:inline-block;margin:4px;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;background:#d4a017;color:#0b3d02}
+.cta a.alt{background:transparent;color:#fff;border:1px solid #fff}
+
+/* Layout */
+section{padding:36px 20px;max-width:1100px;margin:auto}
+h2{text-align:center;color:var(--green);font-weight:600;font-size:1.8em;margin:0 0 24px}
+.lead{max-width:780px;margin:0 auto 12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.card h3{margin:0 0 10px;font-size:1.15em;color:var(--green)}
+.card h4{margin:16px 0 8px;font-size:.95em;color:var(--green)}
+.card p{margin:10px 0 0}
+.card.full{grid-column:1/-1}
+.cat{align-self:flex-start;background:var(--cat);color:var(--catt);padding:4px 12px;border-radius:999px;font-size:.85em;font-weight:600}
+.result{border-left:3px solid #d4a017;padding-left:10px;color:var(--muted);font-size:.95em}
+.facts{list-style:none;padding:0;margin:12px 0 0}
+.facts li{margin:0 0 8px}
+.facts b{color:var(--green)}
+ul.tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:7px}
+ul.tags li{padding:4px 11px;border-radius:999px;font-size:.88em;background:var(--chip);color:var(--chipt)}
+ul.tags.tools li{background:var(--chip2);color:var(--chip2t)}
+a.btn{align-self:flex-start;margin-top:auto;background:#0b3d02;color:#fff;padding:8px 14px;border-radius:5px;text-decoration:none}
+.spacer{height:18px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:24px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;text-align:center}
+.stat .num{display:block;font-size:2em;font-weight:700;color:var(--green)}
+.stat .lbl{color:var(--muted);font-size:.95em}
+@media (max-width:560px){.stats{grid-template-columns:1fr}}
+
+/* Strategy block with image */
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+.split img{width:100%;border-radius:8px;display:block}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+
+/* Social media samples: 4 blocks in one row */
+.social{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.social{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{position:relative;aspect-ratio:4/5;background:var(--card);border:2px dashed var(--line);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.9em;padding:10px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* Contact and footer */
+.contact{background:#0b3d02;color:#fff;text-align:center;border-radius:10px;padding:28px}
+.contact a{color:#fff;font-weight:bold;text-decoration:none}
+footer{text-align:center;padding:22px;background:#0b3d02;color:#fff}
+</style>
 </head>
 <body>
-    <header class="header" id="header">
-        <nav class="nav container">
-            <a href="#" class="nav__logo">Shimanga</a>
 
-            <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list grid">
-                    <li class="nav__item">
-                        <a href="#home" class="nav__link active-link">
-                            <i class="fas fa-home nav__icon"></i> Home
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#about" class="nav__link">
-                            <i class="fas fa-user nav__icon"></i> About
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#portfolio" class="nav__link">
-                            <i class="fas fa-th nav__icon"></i> Portfolio
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#contact" class="nav__link">
-                            <i class="fas fa-envelope nav__icon"></i> Contact
-                        </a>
-                    </li>
-                </ul>
-                <i class="fas fa-times nav__close" id="nav-close"></i>
-            </div>
+<!-- ============ HEADER ============ -->
+<header>
+  <img class="photo" src="https://github.com/Shimanga/Marketing-Portfolio/blob/main/me.png?raw=true" alt="Shimanga Mubitana">
+  <h1>Shimanga Mubitana</h1>
+  <p class="role">Marketing Specialist</p>
+  <p class="sub">Would you trust someone if you couldn’t validate their work? Certainly not. That is why I created this portfolio. Based in Zambia, working with clients worldwide.</p>
+  <div class="cta"><a href="#projects">View projects</a><a class="alt" href="#contact">Get in touch</a></div>
+</header>
 
-            <div class="nav__toggle" id="nav-toggle">
-                <i class="fas fa-bars"></i>
-            </div>
-        </nav>
-    </header>
- <section class="home section" id="home">
-        <div class="home__container container grid">
-            <div class="home__content grid">
-                </div>
-                <div class="home__img">
-                   <right></right> <img src="https://github.com/Shimanga/Marketing-Portfolio/blob/main/me.png?raw=true" alt="Profile Picture" class="home__img"></right>
-        
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <h2>About</h2>
+  <p class="lead">I have worked in marketing for over 10 years with well-reputable local and international businesses. Learn about some of my work through this portfolio.</p>
 
-                <div class="home__data">
-                    <p class="home__description">Would you trust someone if you couldn’t validate their work? <br>Certainly not! 
-                    <br> Investing time and money in someone you don’t know is difficult.<br>I wouldn’t do it! <br>
-That is why I've created this portfolio. Let's start with that first “hello”.</p>
-                    <h3 class="home__title">So Hi, My name is Shimanga Mubitana!</h3>
-                    <p class="home__description">I am a Marketing Specialist based in Zambia, working with clients worldwide. I’ve worked in marketing for over 10 years with various well-reputable local and international businesses.
-Learn about some of my work through this portfolio.</p>
-                    <a href="#contact" class="button button--flex">
-                        Contact Me <i class="fas fa-envelope button__icon"></i>
-                    </a>
-                </div>
-            </div>
+  <div class="card" style="margin-top:22px">
+    <h3>My Expertise</h3>
+    <ul class="tags">
+      <li>Advertising</li><li>Copy Writing</li><li>Marketing Strategy</li><li>Campaign Management</li><li>SEO</li><li>Social Media Management</li><li>Email Marketing</li><li>Market Research</li><li>Data Analysis</li><li>Digital Marketing</li><li>Project Management</li>
+    </ul>
+  </div>
 
-            <div class="home__scroll">
-                <a href="#about" class="home__scroll-button button--flex">
-                    <i class="fas fa-chevron-down home__scroll-mouse"></i>
-                    <span class="home__scroll-name">Scroll down</span>
-                    <i class="fas fa-chevron-down home__scroll-arrow"></i>
-                </a>
-            </div>
-        </div>
-    </section>
+  <div class="stats">
+    <div class="stat"><span class="num">10+</span><span class="lbl">Years Experience</span></div>
+    <div class="stat"><span class="num">100+</span><span class="lbl">Completed Projects</span></div>
+    <div class="stat"><span class="num">15+</span><span class="lbl">Companies Worked</span></div>
+  </div>
+</section>
 
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <h2>Selected Projects</h2>
+  <div class="grid">
 
+    <div class="card">
+      <h3>Lead Generation Project</h3>
+      <span class="cat">Paid Social and Lead Generation</span>
+      <ul class="facts">
+        <li><b>Objective:</b> Generate leads</li>
+        <li><b>Strategy:</b> Utilised targeted social media ads</li>
+        <li><b>Execution:</b> Created themed content and ran A/B tests to optimise ad performance</li>
+      </ul>
+      <p class="result"><b>Result:</b> Over 20% increase in lead conversions compared to the previous year.</p>
+      <div class="spacer"></div>
+      <a class="btn" href="https://github.com/Shimanga/Marketing-Portfolio/blob/main/AllPoints%20PERFORMANCE%20REPORT.pdf">View Report</a>
+    </div>
 
-                 <section class="about section" id="about">
-        <div class="about__container container grid">
-            <div class="about__data">
-                <h2 class="section__title about__title">My Expertise</h2>
-                <p class="about__description">Advertising | Copy Writing | Marketing Strategy | Campaign Management| SEO | Social Media Management | Email Marketing | Market Research | Data Analysis | Digital Marketing | Project Management</p>
-                <div class="about__info">
-                     <div>
-                        <span class="about__info-title">10+</span>
-                        <span class="about__info-name">Years <br> Experience</span>
-                    </div>
+    <div class="card">
+      <h3>SEO Optimization Project</h3>
+      <span class="cat">Search and Organic Growth</span>
+      <ul class="facts">
+        <li><b>Objective:</b> Improve organic search rankings and website traffic</li>
+        <li><b>Strategy:</b> Keyword research, content optimisation and a backlink strategy</li>
+        <li><b>Execution:</b> Monitored analytics and adjusted strategy based on performance data</li>
+      </ul>
+      <p class="result"><b>Result:</b> Organic search traffic up 50% within 6 months.</p>
+      <div class="spacer"></div>
+      <a class="btn" href="https://github.com/Shimanga/Marketing-Portfolio/blob/main/SEO%20OFF%20PAGE%20WORKSHEET%20FR8.xlsx">View Project</a>
+    </div>
 
-                    <div>
-                        <span class="about__info-title">100+</span>
-                        <span class="about__info-name">Completed <br> Projects</span>
-                    </div>
+    <div class="card full">
+      <h3>Web Analytics Project</h3>
+      <span class="cat">Analytics and Reporting</span>
+      <ul class="facts">
+        <li><b>Objective:</b> Understand user behaviour, measure performance and make data-driven decisions</li>
+        <li><b>Strategy:</b> Use Google Analytics to monitor key performance indicators</li>
+        <li><b>Execution:</b> Define objectives and analyse reports</li>
+        <li><b>Report:</b> Data-based recommendations</li>
+      </ul>
+      <div class="spacer"></div>
+      <a class="btn" href="https://github.com/Shimanga/Website-Analytics-Report">View Project</a>
+    </div>
 
-                    <div>
-                        <span class="about__info-title">15+</span>
-                        <span class="about__info-name">Companies <br> Worked</span>
-                    </div>
-                </div>
-                <div class="about__buttons">
-                    <a download="" href="https://github.com/Shimanga/Marketing-Portfolio/blob/6a29be6d5e52020833b28577d00be7a0ff519089/CV" class="button button--flex">
-                        View CV <i class="fas fa-download button__icon"></i>
-                    </a>
-                </div>
-            </div>
+  </div>
+</section>
 
-            <div class="about__img">
-                <img src="https://www.linkedin.com/in/shimanga-mubitana-38292129/" alt="About Me" class="about__img">
-            </div>
-        </div>
-    </section>
+<!-- ============ MARKETING STRATEGY ============ -->
+<section id="strategy">
+  <h2>Marketing Strategy</h2>
+  <div class="card">
+    <div class="split">
+      <div style="display:flex;flex-direction:column;align-items:flex-start">
+        <h3>MAHLE Auto</h3>
+        <span class="cat">Strategy Development</span>
+        <p>MAHLE Auto is an auto repair store that also retails a wide range of auto parts to the residents of Angola. Sample a few pages from the 40-page comprehensive strategy I created for the client.</p>
+        <div class="spacer"></div>
+        <a class="btn" href="https://github.com/Shimanga/Marketing-Portfolio/blob/main/Mahle%20Auto%20Marketing%20Strategy%20pages%20for%20portfolio.pdf">View Strategy</a>
+      </div>
+      <img src="https://github.com/Shimanga/Marketing-Portfolio/blob/main/Mahle.png?raw=true" alt="MAHLE Auto marketing strategy pages">
+    </div>
+  </div>
+</section>
 
-    <section class="portfolio section" id="portfolio">
-        <div class="portfolio__container container">
-            <h2 class="section__title portfolio__title">Portfolio</h2>
-            <div class="portfolio__content grid">
-                <div class="portfolio__item">
-                    <div class="portfolio__data">
-                        <h3 class="portfolio__title">Lead Generation Project</h3>
-                        <p class="portfolio__description"><b>Objective</b>: Generate Leads<br>
-<b>Strategy</b>: Utilized targeted social media ads <br>
-<b>Execution</b>: Created themed content and ran A/B tests to optimize ad performance.<br>
-<b>Results</b>: Achieved over 20% increase in lead conversions compared to the previous year.</p>
-                        <a href="https://github.com/Shimanga/Marketing-Portfolio/blob/main/AllPoints%20PERFORMANCE%20REPORT.pdf" class="button button--flex">
-                            View Report <i class="fas fa-eye button__icon"></i>
-                        </a>
-                    </div>
-               <div class="portfolio__content grid">
-                <div class="portfolio__item">
-                    <div class="portfolio__data">
-                        <h3 class="portfolio__title">SEO Optimization Project</h3>
-                        <p class="portfolio__description"><b>Objective</b>: Improve organic search rankings and website traffics<br>
-<b>Strategy</b>: Conducted keyword research, optimized website content, and implemented backlink strategy. <br>
-<b>Execution</b>: Monitored analytics and adjusted strategies based on performance data<br>
-<b>Results</b>: Increased organic search traffic by 50% within 6 months.</p>
-                        <a href="https://github.com/Shimanga/Marketing-Portfolio/blob/main/SEO%20OFF%20PAGE%20WORKSHEET%20FR8.xlsx" class="button button--flex">
-                            View Project <i class="fas fa-eye button__icon"></i>
-                        </a>
-                    </div>
+<!-- ============ CONTENT SAMPLES ============ -->
+<section id="content">
+  <h2>Content Samples</h2>
+  <div class="grid">
 
-                     <div class="portfolio__content grid">
-                <div class="portfolio__item">
-                    <div class="portfolio__data">
-                        <h3 class="portfolio__title">Web Analytics Project</h3>
-                        <p class="portfolio__description"><b>Objective</b>: Understand user behavior, measure performance, and make data-driven decisions<br>
-<b>Strategy</b>: Use Google Analytics to monitor key performance indicators <br>
-<b>Execution</b>: Define objectives and analyse reports<br>
-<b>Report</b>: Give data based recommendations</p>
-                        <a href="https://github.com/Shimanga/Website-Analytics-Report" class="button button--flex">
-                            View Project <i class="fas fa-eye button__icon"></i>
-                        </a>
-                    </div>
-                      </div>
-                        </section>
+    <div class="card">
+      <h3>Defeat High Blood Pressure</h3>
+      <span class="cat">Book and Sales Copy</span>
+      <p>Authored the book and wrote the marketing copy.</p>
+      <div class="spacer"></div>
+      <a class="btn" href="https://fsp.co.za/products/Defeat-High-Blood-Pressure-The-complete-guide-to-reaching-your-ideal-blood-pressure-naturally-p599423816">View Details</a>
+    </div>
 
-    <section class="about section" id="about">
-        <div class="about__container container grid">
-            <div class="about__data">
-                <h2 class="section__title about__title">Marketing Strategy</h2>
-                <p class="about__description">MAHLE Auto is an auto repair store that also retails a wide range of auto parts to the residents of Angola. Sample a few pages from the 40-page comprehensive strategy I created for the client </p>
-                <div class="about__info">
-                </div>
-                <div class="about__buttons">
-                    <a download="" href="https://github.com/Shimanga/Marketing-Portfolio/blob/main/Mahle%20Auto%20Marketing%20Strategy%20pages%20for%20portfolio.pdf" class="button button--flex">
-                        View Strategy <i class="fas fa-download button__icon"></i>
-                    </a>
-                </div>
-            </div>
+    <div class="card">
+      <h3>Growing Soya Beans in Zambia</h3>
+      <span class="cat">Data-Driven Articles</span>
+      <p>Data-driven content that the agricultural community appreciates, remembers, talks about and shares.</p>
+      <div class="spacer"></div>
+      <a class="btn" href="https://agricultureinzambia.com/growing-soya-beans-in-zambia/">Read Article</a>
+    </div>
 
-            <div class="about__img">
-                <img src="https://github.com/Shimanga/Marketing-Portfolio/blob/main/Mahle.png?raw=true" alt="About Me" class="about__img">
-            </div>
-        </div>
-    </section>
+    <div class="card">
+      <h3>Three Tips To Help You Save For A Rainy Day</h3>
+      <span class="cat">Content Marketing</span>
+      <p>Led content marketing efforts.</p>
+      <div class="spacer"></div>
+      <a class="btn" href="https://blog.liferetreat.co.za/three-tips-to-help-you-save-for-a-rainy-day/">Read Article</a>
+    </div>
 
-    <section class="portfolio section" id="portfolio">
-        <div class="portfolio__container container">
-            <h2 class="section__title portfolio__title">Content Samples</h2>
-                <div class="portfolio__content grid">
-                <div class="portfolio__item">
-                    <div class="portfolio__data">
-                        <h3 class="portfolio__title">Defeat High Blood Pressure</h3>
-                        <p class="portfolio__description">Authored the book and wrote the marketing copy</p>
-                        <a href="https://fsp.co.za/products/Defeat-High-Blood-Pressure-The-complete-guide-to-reaching-your-ideal-blood-pressure-naturally-p599423816" class="button button--flex">
-                            Details Here <i class="fas fa-eye button__icon"></i>
-                        </a>
-                    </div>
-                <div class="portfolio__content grid">
-                <div class="portfolio__item">
-                    <div class="portfolio__data">
-                        <h3 class="portfolio__title">Growing Soya Beans in Zambia</h3>
-                        <p class="portfolio__description">Data-driven content that the agricultural community appreciates, remembers, talks about, and shares.</p>
-                        <a href="https://agricultureinzambia.com/growing-soya-beans-in-zambia/" class="button button--flex">
-                            Read Article <i class="fas fa-eye button__icon"></i>
-                        </a>
-                    </div>
-                    <div class="portfolio__content grid">
-                <div class="portfolio__item">
-                    <div class="portfolio__data">
-                        <h3 class="portfolio__title">Three Tips To Help You Save For A Rainy Day</h3>
-                        <p class="portfolio__description">Led content marketing efforts</p>
-                        <a href="https://blog.liferetreat.co.za/three-tips-to-help-you-save-for-a-rainy-day/" class="button button--flex">
-                            Read Article <i class="fas fa-eye button__icon"></i>
-                        </a>
-                    </div>
-                    <div class="portfolio__content grid">
-                <div class="portfolio__item">
-                    <div class="portfolio__data">
-                        <h3 class="portfolio__title">Revealing signs that you need a Drayage Specialist</h3>
-                        <p class="portfolio__description">Wrote blog copy, which was also used to create YouTube videos.</p>
-                        <a href="https://drayagespecialist.com/2022/12/06/revealing-signs-that-you-need-a-drayage-specialist/" class="button button--flex">
-                            Read Article <i class="fas fa-eye button__icon"></i>
-                        </a>
-                    </div>
+    <div class="card">
+      <h3>Revealing Signs That You Need a Drayage Specialist</h3>
+      <span class="cat">Blog and Video Copy</span>
+      <p>Wrote blog copy, which was also used to create YouTube videos.</p>
+      <div class="spacer"></div>
+      <a class="btn" href="https://drayagespecialist.com/2022/12/06/revealing-signs-that-you-need-a-drayage-specialist/">Read Article</a>
+    </div>
 
-                    </div>
-    </section>
- <div class="portfolio__content grid">
-                <div class="portfolio__item">
-                    <div class="portfolio__data">
-                       <h2 align = center class="portfolio__title">Data Analysis Portfolio</h2>
-                        <a href="https://github.com/Shimanga" class="button button--flex">
-                            View Portfolio <i class="fas fa-eye button__icon"></i>
-                        </a>
-                    </div>
-    <section class="contact section" id="contact">
-        <div class="contact__container container grid">
-            <div class="contact__info">
-                <h2 class="section__title contact__title">Have Questions? Let's Chat!</h2>
-                <p class="contact__description">Please don't hesitate to email me if you have any questions about my expertise, including the experience I haven't highlighted here.</p>
-                <br><div class="contact__info-item">
-                    <span class="contact__info-title">Email:</span>
-                    <span class="contact__info-text">shimangam@gmail.com</span>
-                </div>
-                <div class="contact__info-item">
-                    <span class="contact__info-title">Phone:</span>
-                    <span class="contact__info-text">+260762782224</span>
-                </div>
-            </div>
+  </div>
+</section>
 
-    </section>
+<!-- ============ SOCIAL MEDIA SAMPLES ============ -->
+<section id="social">
+  <h2>Social Media Samples</h2>
+  <div class="social">
+    <div class="shot">Screenshot 1<img src="images/social-1.png" alt="Social media sample 1"></div>
+    <div class="shot">Screenshot 2<img src="images/social-2.png" alt="Social media sample 2"></div>
+    <div class="shot">Screenshot 3<img src="images/social-3.png" alt="Social media sample 3"></div>
+    <div class="shot">Screenshot 4<img src="images/social-4.png" alt="Social media sample 4"></div>
+  </div>
+</section>
 
-    <footer class="footer">
-        <div class="footer__container container">
-            <div class="footer__socials">
-                <a href="https://www.linkedin.com/in/shimanga-mubitana" target="_blank" class="footer__social">
-                    <i class="fab fa-linkedin"></i>
-            </div>
-            <p class="footer__copy">&#169; 2024 Shimanga Mubitana. All rights reserved.</p>
-        </div>
-    </footer>
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <h3>Have Questions? Let's Chat!</h3>
+  <p>Please don't hesitate to email me if you have any questions about my expertise, including the experience I haven't highlighted here.</p>
+  <p>📧 shimangam@gmail.com</p>
+  <p>📞 +260961743210</p>
+  <p>🔗 <a href="https://www.linkedin.com/in/shimanga-mubitana">LinkedIn</a>
+</section>
 
-    <script src="main.js"></script>
+<footer>© 2026 Shimanga Mubitana. All rights reserved.</footer>
 </body>
 </html>
